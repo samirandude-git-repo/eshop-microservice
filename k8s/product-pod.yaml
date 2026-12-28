@@ -1,0 +1,13 @@
+﻿apiVersion: v1
+kind: Pod
+metadata:
+  name: product-pod
+  labels:
+    app: product-service
+spec:
+  containers:
+    - name: product-api
+      image: samiran007/product-api:2.0
+      ports:
+        - containerPort: 80
+

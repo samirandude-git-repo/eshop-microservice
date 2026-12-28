@@ -1,0 +1,21 @@
+server:
+  port: 8080
+
+management:
+  server:
+    port: 8081
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+spring:
+  application:
+    name: discount-grpc
+  datasource:
+    url: jdbc:sqlite:discountdb
+    driver-class-name: org.sqlite.JDBC
+
+grpc:
+  server:
+    port: 9090

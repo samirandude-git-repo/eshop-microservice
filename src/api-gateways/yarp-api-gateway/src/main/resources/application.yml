@@ -1,0 +1,37 @@
+server:
+  port: 8080
+
+management:
+  server:
+    port: 8081
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+
+spring:
+  application:
+    name: yarp-api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: catalog-route
+          uri: ${CATALOG_SERVICE_URL:http://localhost:6000}
+          predicates:
+            - Path=/catalog-service/**
+          filters:
+            - RewritePath=/catalog-service/?(?<segment>.*), /$\{segment}
+
+        - id: basket-route
+          uri: ${BASKET_SERVICE_URL:http://localhost:6001}
+          predicates:
+            - Path=/basket-service/**
+          filters:
+            - RewritePath=/basket-service/?(?<segment>.*), /$\{segment}
+
+        - id: ordering-route
+          uri: ${ORDERING_SERVICE_URL:http://localhost:6003}
+          predicates:
+            - Path=/ordering-service/**
+          filters:
+            - RewritePath=/ordering-service/?(?<segment>.*), /$\{segment}

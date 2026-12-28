@@ -1,0 +1,19 @@
+server:
+  port: 8080
+
+management:
+  server:
+    port: 8081
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+spring:
+  application:
+    name: shopping-web
+  thymeleaf:
+    cache: false
+
+eshop:
+  gateway-url: ${GATEWAY_URL:http://localhost:6004}
