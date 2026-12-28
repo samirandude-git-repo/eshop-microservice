@@ -1,4 +1,4 @@
-﻿# eshop-microservices (Spring Boot)
+# eshop-microservices (Spring Boot)
 
 Spring Boot / Java 17 skeleton that mirrors the layout of `aspnetrun/run-aspnetcore-microservices`.
 Only the architecture is provided; business logic is intentionally left empty.
